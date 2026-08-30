@@ -1,0 +1,231 @@
+/* ============================================================
+   Alongside — shared design tokens & signature components
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #F4F5F2;
+  --surface: #FFFFFF;
+  --ink: #1B2130;
+  --ink-muted: #5C6472;
+  --coral: #FF5A36;
+  --coral-soft: #FFE4DB;
+  --moss: #3F7853;
+  --moss-soft: #E1EEE3;
+  --violet: #6E62C9;
+  --violet-soft: #EDEBFA;
+  --line: #DEE1DA;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+}
+
+.font-display { font-family: 'Space Grotesk', ui-sans-serif, sans-serif; }
+.font-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------
+   Signature element: the "shadow" avatar.
+   Every person in the product is rendered with a faint,
+   offset duplicate of themselves trailing behind them —
+   a literal echo of "shadowing" someone as you learn.
+   Markup: <div class="avatar-shadow-wrap">
+             <div class="avatar-ghost w-12 h-12">AK</div>
+             <div class="avatar-main w-12 h-12" style="background:...">AK</div>
+           </div>
+   ------------------------------------------------------------ */
+.avatar-shadow-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.avatar-ghost {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  border-radius: 9999px;
+  background: var(--ink);
+  opacity: 0.14;
+  filter: blur(0.5px);
+  z-index: 0;
+  display: flex;
+  color: transparent;
+}
+
+.avatar-main {
+  position: relative;
+  z-index: 1;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(27, 33, 48, 0.08);
+}
+
+/* ------------------------------------------------------------
+   Live pulse — for "this is happening right now"
+   ------------------------------------------------------------ */
+.pulse-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--coral);
+  flex-shrink: 0;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--coral);
+  opacity: 0.65;
+  animation: pulse-ring 1.7s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after { animation: none; opacity: 0.35; }
+  html { scroll-behavior: auto; }
+}
+
+/* ------------------------------------------------------------
+   Trail — the dashed "path" motif used for schedules and
+   the live-session roadmap. Reads as footsteps / a route.
+   ------------------------------------------------------------ */
+.trail-line {
+  border-left: 2px dashed var(--line);
+}
+
+.trail-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.trail-dot.is-active {
+  border-color: var(--coral);
+  background: var(--coral);
+  box-shadow: 0 0 0 4px var(--coral-soft);
+}
+
+.trail-dot.is-done {
+  border-color: var(--moss);
+  background: var(--moss);
+}
+
+/* ------------------------------------------------------------
+   Chat
+   ------------------------------------------------------------ */
+.bubble-mentor {
+  background: var(--violet-soft);
+  border: 1px solid #DAD5F4;
+}
+
+.bubble-default {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------
+   Utility: thin scrollbars
+   ------------------------------------------------------------ */
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9999px; }
+
+/* ------------------------------------------------------------
+   Sidebar nav active state underline (uses skill-tag colors)
+   ------------------------------------------------------------ */
+.nav-item {
+  position: relative;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.nav-item.is-active {
+  background: var(--coral-soft);
+  color: #B8330F;
+}
+
+.nav-item.is-active svg { color: var(--coral); }
+
+/* Skill filter checkbox custom styling */
+.skill-check {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+.skill-check:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.skill-check:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Card lift on hover */
+.lift {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -12px rgba(27, 33, 48, 0.18);
+  border-color: #C9CDC3;
+}
+
+/* Segmented control */
+.segment {
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.segment.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(27,33,48,0.12);
+}
+
+/* Hide helper */
+.is-hidden { display: none !important; }

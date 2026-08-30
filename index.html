@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alongside — Discover mentors</title>
+<link rel="icon" href="data:," />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#F4F5F2', surface: '#FFFFFF', ink: '#1B2130', inkmuted: '#5C6472',
+          coral: '#FF5A36', coralsoft: '#FFE4DB', moss: '#3F7853', mosssoft: '#E1EEE3',
+          violet: '#6E62C9', violetsoft: '#EDEBFA', line: '#DEE1DA'
+        },
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          sans: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-bg text-ink antialiased">
+
+  <!-- Mobile sidebar scrim -->
+  <div id="sidebar-scrim" class="is-hidden fixed inset-0 bg-ink/40 z-30 lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar" class="fixed lg:static z-40 -translate-x-full lg:translate-x-0 transition-transform duration-200 w-72 shrink-0 h-screen lg:h-auto bg-surface border-r border-line flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between px-6 pt-6 pb-5">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <span class="relative w-8 h-8 shrink-0">
+              <span class="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-full bg-ink/15"></span>
+              <span class="absolute inset-0 rounded-full bg-coral"></span>
+            </span>
+            <span class="font-display font-semibold text-lg tracking-tight">Alongside</span>
+          </a>
+          <button id="sidebar-close" class="lg:hidden text-inkmuted p-1" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+
+        <nav class="px-3 space-y-0.5">
+          <a href="index.html" class="nav-item is-active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-inkmuted" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 12.5,12.5 8.5,15.5 11.5,11.5" fill="currentColor" stroke="none"/></svg>
+            Discover
+          </a>
+          <a href="session.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-inkmuted hover:bg-bg">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+            My sessions
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-inkmuted hover:bg-bg">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/></svg>
+            Messages
+            <span class="ml-auto text-[11px] font-mono bg-coralsoft text-coral rounded-full px-1.5 py-0.5">3</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-inkmuted hover:bg-bg">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+            Saved mentors
+          </a>
+
+          <div class="!mt-4 pt-4 border-t border-line">
+            <a href="mentor.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-inkmuted hover:bg-bg">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+              Your profile
+            </a>
+          </div>
+        </nav>
+
+        <div class="px-6 mt-7">
+          <p class="font-display text-xs font-semibold uppercase tracking-wider text-inkmuted mb-3">Filter by skill</p>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+              <input type="checkbox" class="skill-check" value="python" />
+              Python <span class="text-inkmuted font-mono text-xs ml-auto">14</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+              <input type="checkbox" class="skill-check" value="calisthenics" />
+              Calisthenics <span class="text-inkmuted font-mono text-xs ml-auto">9</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+              <input type="checkbox" class="skill-check" value="ux" />
+              UX design <span class="text-inkmuted font-mono text-xs ml-auto">6</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+              <input type="checkbox" class="skill-check" value="pottery" />
+              Pottery <span class="text-inkmuted font-mono text-xs ml-auto">5</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+              <input type="checkbox" class="skill-check" value="guitar" />
+              Guitar <span class="text-inkmuted font-mono text-xs ml-auto">11</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+              <input type="checkbox" class="skill-check" value="woodworking" />
+              Woodworking <span class="text-inkmuted font-mono text-xs ml-auto">4</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-line">
+        <div class="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-bg cursor-pointer">
+          <div class="avatar-shadow-wrap">
+            <div class="avatar-ghost w-10 h-10"></div>
+            <div class="avatar-main w-10 h-10 text-xs" style="background:#6E62C9">AK</div>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-ink truncate">Aisha Karim</p>
+            <p class="text-xs text-inkmuted truncate">Learning · Python, UX</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <div class="flex-1 min-w-0">
+
+      <!-- Topbar -->
+      <header class="sticky top-0 z-20 bg-bg/90 backdrop-blur border-b border-line">
+        <div class="flex items-center gap-3 px-5 lg:px-9 h-16">
+          <button id="sidebar-open" class="lg:hidden text-ink p-1 -ml-1" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+
+          <div class="relative flex-1 max-w-md">
+            <svg viewBox="0 0 24 24" class="w-4.5 h-4.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-inkmuted" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="mentor-search" type="text" placeholder="Search mentors, skills, or routines"
+              class="w-full bg-surface border border-line rounded-full pl-10 pr-4 py-2.5 text-sm placeholder:text-inkmuted focus:outline-none focus:ring-2 focus:ring-coral/40 focus:border-coral" />
+          </div>
+
+          <div class="hidden sm:flex items-center gap-1 bg-surface border border-line rounded-full p-1 ml-2">
+            <button data-segment="all" class="segment is-active px-4 py-1.5 rounded-full text-sm font-medium text-inkmuted">All</button>
+            <button data-segment="live" class="segment px-4 py-1.5 rounded-full text-sm font-medium text-inkmuted flex items-center gap-1.5">
+              <span class="pulse-dot"></span> Live now
+            </button>
+          </div>
+
+          <button class="ml-auto sm:ml-2 relative p-2 rounded-full hover:bg-surface text-inkmuted" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+            <span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-coral"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="px-5 lg:px-9 py-7 max-w-6xl">
+
+        <!-- Greeting -->
+        <div class="mb-7">
+          <h1 class="font-display text-[26px] leading-tight font-semibold tracking-tight">Good evening, Aisha</h1>
+          <p class="text-sm text-inkmuted mt-1">3 mentors you follow are shadowing live right now.</p>
+        </div>
+
+        <!-- Live now strip -->
+        <section class="mb-9">
+          <div class="flex items-center gap-2 mb-3.5">
+            <span class="pulse-dot"></span>
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider">Live right now</h2>
+          </div>
+
+          <div class="flex gap-4 overflow-x-auto pb-2 scroll-thin -mx-1 px-1">
+
+            <article class="lift shrink-0 w-[280px] bg-ink text-white rounded-2xl p-5 border border-ink">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 bg-coral/20 text-coral text-[11px] font-mono font-medium px-2 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral"></span> LIVE · 18:42
+                </span>
+                <span class="text-[11px] text-white/50 font-mono">12 tagging along</span>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="avatar-shadow-wrap">
+                  <div class="avatar-ghost w-10 h-10"></div>
+                  <div class="avatar-main w-10 h-10 text-xs" style="background:#6E62C9">PN</div>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold">Priya Nair</p>
+                  <p class="text-xs text-white/60">Python · Backend</p>
+                </div>
+              </div>
+              <p class="text-sm font-medium leading-snug mb-4">Debugging a live API outage, line by line</p>
+              <a href="session.html" class="block text-center bg-coral hover:bg-coral/90 transition-colors text-white text-sm font-semibold rounded-full py-2.5">Join session</a>
+            </article>
+
+            <article class="lift shrink-0 w-[280px] bg-ink text-white rounded-2xl p-5 border border-ink">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 bg-coral/20 text-coral text-[11px] font-mono font-medium px-2 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral"></span> LIVE · 07:05
+                </span>
+                <span class="text-[11px] text-white/50 font-mono">8 tagging along</span>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="avatar-shadow-wrap">
+                  <div class="avatar-ghost w-10 h-10"></div>
+                  <div class="avatar-main w-10 h-10 text-xs" style="background:#3F7853">JR</div>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold">Jonas Ridder</p>
+                  <p class="text-xs text-white/60">Calisthenics</p>
+                </div>
+              </div>
+              <p class="text-sm font-medium leading-snug mb-4">Handstand progressions & wrist prep</p>
+              <a href="session.html" class="block text-center bg-coral hover:bg-coral/90 transition-colors text-white text-sm font-semibold rounded-full py-2.5">Join session</a>
+            </article>
+
+            <article class="lift shrink-0 w-[280px] bg-ink text-white rounded-2xl p-5 border border-ink">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 bg-coral/20 text-coral text-[11px] font-mono font-medium px-2 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral"></span> LIVE · 11:20
+                </span>
+                <span class="text-[11px] text-white/50 font-mono">5 tagging along</span>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="avatar-shadow-wrap">
+                  <div class="avatar-ghost w-10 h-10"></div>
+                  <div class="avatar-main w-10 h-10 text-xs" style="background:#A6763D">WA</div>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold">Wren Alders</p>
+                  <p class="text-xs text-white/60">Pottery</p>
+                </div>
+              </div>
+              <p class="text-sm font-medium leading-snug mb-4">Fixing a wobble on the wheel, live</p>
+              <a href="session.html" class="block text-center bg-coral hover:bg-coral/90 transition-colors text-white text-sm font-semibold rounded-full py-2.5">Join session</a>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Discover mentors -->
+        <section>
+          <div class="flex items-end justify-between mb-4">
+            <div>
+              <h2 class="font-display text-lg font-semibold tracking-tight">Discover mentors</h2>
+              <p class="text-sm text-inkmuted mt-0.5"><span id="result-count">6</span> people shadowing skills nearby and online</p>
+            </div>
+            <button class="hidden sm:flex items-center gap-1.5 text-sm text-inkmuted border border-line bg-surface rounded-full px-3.5 py-2 hover:border-ink/30">
+              Sort: Highest rated
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+            <!-- Mentor card template x6 -->
+            <article data-live="true" data-skills="python" data-search="priya nair python backend data" class="lift bg-surface border border-line rounded-2xl p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="avatar-shadow-wrap">
+                    <div class="avatar-ghost w-12 h-12"></div>
+                    <div class="avatar-main w-12 h-12 text-sm" style="background:#6E62C9">PN</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-ink flex items-center gap-1">Priya Nair
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-moss" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                    </p>
+                    <p class="text-xs text-inkmuted">Backend engineer, Fintech</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-coral bg-coralsoft px-2 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral"></span> LIVE
+                </span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs font-medium bg-violetsoft text-violet px-2.5 py-1 rounded-full">Python</span>
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Data pipelines</span>
+              </div>
+
+              <p class="text-sm text-inkmuted leading-relaxed mb-4">Pairs on real production bugs, not toy problems — bring your stack trace.</p>
+
+              <div class="flex items-center gap-1 text-sm mb-4">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-coral" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.3 9 9"/></svg>
+                <span class="font-semibold">4.9</span>
+                <span class="text-inkmuted">(128 sessions)</span>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-line flex items-center justify-between">
+                <p class="text-xs text-inkmuted flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full border border-line inline-block"></span>
+                  Next: Today, 6:00 PM
+                </p>
+                <a href="mentor.html" class="text-sm font-semibold text-ink hover:text-coral transition-colors">View →</a>
+              </div>
+            </article>
+
+            <article data-live="true" data-skills="calisthenics" data-search="jonas ridder calisthenics movement" class="lift bg-surface border border-line rounded-2xl p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="avatar-shadow-wrap">
+                    <div class="avatar-ghost w-12 h-12"></div>
+                    <div class="avatar-main w-12 h-12 text-sm" style="background:#3F7853">JR</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-ink flex items-center gap-1">Jonas Ridder
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-moss" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                    </p>
+                    <p class="text-xs text-inkmuted">Movement coach, 8 yrs</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-coral bg-coralsoft px-2 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral"></span> LIVE
+                </span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs font-medium bg-mosssoft text-moss px-2.5 py-1 rounded-full">Calisthenics</span>
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Mobility</span>
+              </div>
+
+              <p class="text-sm text-inkmuted leading-relaxed mb-4">Trains outdoors most mornings — great for people scared of gyms.</p>
+
+              <div class="flex items-center gap-1 text-sm mb-4">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-coral" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.3 9 9"/></svg>
+                <span class="font-semibold">4.8</span>
+                <span class="text-inkmuted">(96 sessions)</span>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-line flex items-center justify-between">
+                <p class="text-xs text-inkmuted flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full border border-line inline-block"></span>
+                  Next: Today, 7:05 AM
+                </p>
+                <a href="mentor.html" class="text-sm font-semibold text-ink hover:text-coral transition-colors">View →</a>
+              </div>
+            </article>
+
+            <article data-live="false" data-skills="ux" data-search="sana malik ux design product" class="lift bg-surface border border-line rounded-2xl p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="avatar-shadow-wrap">
+                    <div class="avatar-ghost w-12 h-12"></div>
+                    <div class="avatar-main w-12 h-12 text-sm" style="background:#2F6F8F">SM</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-ink flex items-center gap-1">Sana Malik
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-moss" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                    </p>
+                    <p class="text-xs text-inkmuted">Product designer</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs font-medium bg-violetsoft text-violet px-2.5 py-1 rounded-full">UX design</span>
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Figma</span>
+              </div>
+
+              <p class="text-sm text-inkmuted leading-relaxed mb-4">Shadows real client critiques — watch the messy middle of design work.</p>
+
+              <div class="flex items-center gap-1 text-sm mb-4">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-coral" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.3 9 9"/></svg>
+                <span class="font-semibold">5.0</span>
+                <span class="text-inkmuted">(41 sessions)</span>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-line flex items-center justify-between">
+                <p class="text-xs text-inkmuted flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full border border-line inline-block"></span>
+                  Next: Thu, 3:00 PM
+                </p>
+                <a href="mentor.html" class="text-sm font-semibold text-ink hover:text-coral transition-colors">View →</a>
+              </div>
+            </article>
+
+            <article data-live="false" data-skills="guitar" data-search="diego fuentes guitar flamenco music" class="lift bg-surface border border-line rounded-2xl p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="avatar-shadow-wrap">
+                    <div class="avatar-ghost w-12 h-12"></div>
+                    <div class="avatar-main w-12 h-12 text-sm" style="background:#B8330F">DF</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-ink flex items-center gap-1">Diego Fuentes
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-moss" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                    </p>
+                    <p class="text-xs text-inkmuted">Flamenco guitarist</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs font-medium bg-coralsoft text-coral px-2.5 py-1 rounded-full">Guitar</span>
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Ear training</span>
+              </div>
+
+              <p class="text-sm text-inkmuted leading-relaxed mb-4">Practices two hours daily on camera — join for the unglamorous reps.</p>
+
+              <div class="flex items-center gap-1 text-sm mb-4">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-coral" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.3 9 9"/></svg>
+                <span class="font-semibold">4.7</span>
+                <span class="text-inkmuted">(63 sessions)</span>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-line flex items-center justify-between">
+                <p class="text-xs text-inkmuted flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full border border-line inline-block"></span>
+                  Next: Fri, 9:00 PM
+                </p>
+                <a href="mentor.html" class="text-sm font-semibold text-ink hover:text-coral transition-colors">View →</a>
+              </div>
+            </article>
+
+            <article data-live="true" data-skills="pottery" data-search="wren alders pottery ceramics wheel" class="lift bg-surface border border-line rounded-2xl p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="avatar-shadow-wrap">
+                    <div class="avatar-ghost w-12 h-12"></div>
+                    <div class="avatar-main w-12 h-12 text-sm" style="background:#A6763D">WA</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-ink flex items-center gap-1">Wren Alders
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-moss" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                    </p>
+                    <p class="text-xs text-inkmuted">Studio potter, 12 yrs</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-coral bg-coralsoft px-2 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral"></span> LIVE
+                </span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Pottery</span>
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Wheel throwing</span>
+              </div>
+
+              <p class="text-sm text-inkmuted leading-relaxed mb-4">Fixes real wobbles and cracks live — no polished demo pieces here.</p>
+
+              <div class="flex items-center gap-1 text-sm mb-4">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-coral" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.3 9 9"/></svg>
+                <span class="font-semibold">4.9</span>
+                <span class="text-inkmuted">(74 sessions)</span>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-line flex items-center justify-between">
+                <p class="text-xs text-inkmuted flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full border border-line inline-block"></span>
+                  Next: Today, 11:20 AM
+                </p>
+                <a href="mentor.html" class="text-sm font-semibold text-ink hover:text-coral transition-colors">View →</a>
+              </div>
+            </article>
+
+            <article data-live="false" data-skills="woodworking" data-search="emeka obi woodworking joinery furniture" class="lift bg-surface border border-line rounded-2xl p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="avatar-shadow-wrap">
+                    <div class="avatar-ghost w-12 h-12"></div>
+                    <div class="avatar-main w-12 h-12 text-sm" style="background:#8B4C7C">EO</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-ink flex items-center gap-1">Emeka Obi
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-moss" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                    </p>
+                    <p class="text-xs text-inkmuted">Furniture maker</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Woodworking</span>
+                <span class="text-xs font-medium bg-bg text-inkmuted px-2.5 py-1 rounded-full">Joinery</span>
+              </div>
+
+              <p class="text-sm text-inkmuted leading-relaxed mb-4">Small home workshop — learn to work around tools you actually own.</p>
+
+              <div class="flex items-center gap-1 text-sm mb-4">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-coral" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.3 9 9"/></svg>
+                <span class="font-semibold">4.6</span>
+                <span class="text-inkmuted">(37 sessions)</span>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-line flex items-center justify-between">
+                <p class="text-xs text-inkmuted flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full border border-line inline-block"></span>
+                  Next: Sat, 10:00 AM
+                </p>
+                <a href="mentor.html" class="text-sm font-semibold text-ink hover:text-coral transition-colors">View →</a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
